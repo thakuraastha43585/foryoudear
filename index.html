@@ -76,46 +76,41 @@ label.goal{margin:0;padding:20px 2px;font-size:1.3rem;font-weight:500;letter-spa
 
 .status{text-align:center;font-style:italic;color:var(--red);margin-top:8px}
 #s-collage{max-width:440px}
-#collage{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:26px}
-.col:last-child{margin-top:18px}
-.snap{position:relative;background:#fffdfa;padding:9px 9px 6px;box-shadow:0 12px 24px -12px #3a0a1480}
-.snap.l{transform:rotate(-2.2deg)}.snap.r{transform:rotate(2deg)}
-.pic{aspect-ratio:3/4;background:#f3e9df;display:flex;align-items:center;justify-content:center;overflow:hidden;font-style:italic;color:#a8907f}
-.pic img{width:100%;height:100%;object-fit:cover}
+#collage{display:flex;flex-direction:column;gap:30px;margin:18px 0 30px}
+.row2{display:flex;align-items:center;gap:14px}
+.row2>*{flex:1 1 0;min-width:0}
+.row2>.big{flex-grow:1.3}
+.snap{position:relative;background:#fffdfa;padding:9px 9px 6px;box-shadow:0 14px 26px -14px #3a0a1499}
+.snap.l{transform:rotate(-2.5deg)}.snap.r{transform:rotate(2.5deg)}
+.pic{aspect-ratio:3/4;background:#f3e9df;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic.art{aspect-ratio:auto;background:#f8e9e6}
+.pic.art img{height:auto}
 figcaption,.memo{font-family:'Dancing Script',cursive;font-weight:600;color:#33282a;text-align:center;white-space:pre-line}
-figcaption{font-size:1.1rem;padding-top:5px;line-height:1.25}
-.tape{position:absolute;top:-10px;left:50%;width:58px;height:20px;transform:translateX(-50%) rotate(-3deg);background:#d9c08f99}
-.memo{position:relative;padding:18px 12px;font-size:1.2rem;line-height:1.4;box-shadow:0 8px 18px -12px #3a0a1480}
-.sage{background:#dde5d8;border-radius:22px;transform:rotate(-3deg)}
-.butter{background:#f4e9bf;transform:rotate(1.5deg)}
-.pink{background:#f3d3d6;transform:rotate(-1.5deg)}
-.list{background:#fffdfa;text-align:left;transform:rotate(1deg);white-space:normal}
+figcaption{font-size:1.15rem;padding-top:6px;line-height:1.25}
+.tape{position:absolute;top:-10px;left:50%;width:62px;height:21px;transform:translateX(-50%) rotate(-3deg);background:#d9c08fa6;z-index:1}
+.memo{position:relative;padding:28px 12px;font-size:1.3rem;line-height:1.4;box-shadow:0 10px 20px -14px #3a0a1499}
+.sage{background:#dde5d8;border-radius:26px;transform:rotate(-3deg)}
+.butter{background:#f4e9bf;transform:rotate(2deg)}
+.pink{background:#f3d3d6;transform:rotate(2deg)}
+.list{background:#fffdfa;text-align:left;transform:rotate(-2deg);white-space:normal;padding:18px 14px}
 .list ul{list-style:none}
-.list li{display:flex;align-items:center;gap:9px;padding:3px 0}
-.list li::before{content:'';flex:none;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239e1b2c' stroke-width='2'%3E%3Cpath d='M12 20S3 14.5 3 8.6C3 5.8 5 4 7.5 4c2 0 3.600 1.200 4.500 3 .9-1.800 2.500-3 4.500-3C19 4 21 5.800 21 8.600 21 14.500 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat}
-.gif{object-fit:contain;filter:drop-shadow(0 4px 5px #3a0a1433);z-index:2}
-.gif.tr,.gif.br{position:absolute;width:56px;height:56px;right:-10px}
-.gif.tr{top:-28px}.gif.br{bottom:-22px}
-.gif.solo{width:100px;height:100px;align-self:center}
-.snap .gif.br{bottom:30px;right:-12px}
+.list li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.list li::before{content:'';flex:none;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239e1b2c' stroke-width='2'%3E%3Cpath d='M12 20S3 14.5 3 8.6C3 5.8 5 4 7.5 4c2 0 3.6 1.2 4.5 3 .9-1.8 2.5-3 4.5-3C19 4 21 5.8 21 8.6 21 14.5 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat}
+.gif{position:absolute;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 4px 5px #3a0a1433);z-index:2}
+.gif.tr{top:-52px;right:-10px}.gif.br{bottom:-50px;right:-8px}
+/* larger stickers everywhere */
+.sticker.medium{width:200px;height:200px}
+.sticker.tail{width:140px;height:140px}
+.ring{width:240px;height:240px}.ring .sticker{width:200px;height:200px}
 </style>
 </head>
-<body class="night">
+<body>
 <canvas id="fx"></canvas>
 <button id="mute" aria-label="Sound on or off">Sound on</button>
 <main id="app">
 
-  <section id="s-intro" class="screen active">
-    <div class="card center">
-      <img class="sticker medium" data-s="3" alt="">
-      <p class="hand" id="introFor">A little something, wrapped just for you.</p>
-      <button class="btn" id="popBtn">Light the cracker</button>
-      <h1 class="boom hidden" id="boomTitle"></h1>
-    </div>
-  </section>
-
-  <section id="s-form" class="screen">
+  <section id="s-form" class="screen active">
     <form class="card" id="form">
       <img class="sticker tail" data-s="5" alt="">
       <h2 class="center">Who is this for?</h2>
@@ -126,13 +121,21 @@ figcaption{font-size:1.1rem;padding-top:5px;line-height:1.25}
       <label>Your two photos, for the collage<input type="file" id="files" accept="image/*" multiple></label>
       <div id="gallery"></div>
       <p id="formStatus" class="status" role="status"></p>
-      <button class="btn wide">See your website</button>
+      <button class="btn wide">Continue</button>
     </form>
+  </section>
+
+  <section id="s-intro" class="screen">
+    <div class="card center">
+      <img class="sticker medium" data-s="3" alt="">
+      <p class="hand" id="introFor">A little something, wrapped just for you.</p>
+      <button class="btn" id="popBtn">Light the cracker</button>
+      <h1 class="boom hidden" id="boomTitle"></h1>
+    </div>
   </section>
 
   <section id="s-wish" class="screen">
     <div class="card center">
-      <img class="sticker corner" data-s="0" alt="">
       <h1>Happy New Year<br><span id="toName">to you</span></h1>
       <p class="hand" id="thanks"></p>
       <div class="ring"><img class="sticker" data-s="1" alt=""></div>
@@ -162,6 +165,7 @@ figcaption{font-size:1.1rem;padding-top:5px;line-height:1.25}
   </section>
 
   <section id="s-collage" class="screen">
+    <h2 class="center">Our little collage</h2>
     <div id="collage"></div>
     <div class="center"><button class="btn next" data-to="note" type="button">One last note</button></div>
   </section>
@@ -258,14 +262,16 @@ const CONFIG = {
     'No big speech, just a warm hug in words. I’m cheering for you today, tomorrow and all year long.'
   ],
 
-  // COLLAGE: flower photos go in public/flowers/ ; edit the little notes here
-  flowers: ['flowers/flower1.jpg', 'flowers/flower2.jpg'],
+  // COLLAGE: the bouquet stickers fill the flower frames. To use your own photos,
+  // write their paths here, e.g. ['flowers/flower1.jpg', 'flowers/flower2.jpg']
+  flowers: ['', ''],
   collage: {
     photo1: 'my favourite person',
     photo2: 'you + me, always',
     flower1: 'your bouquet',
     flower2: 'picked for you',
     cat: 'my little star',
+    cat2: 'the cutest',
     hug: 'need a hug?',
     hoodie: 'stole my hoodie\n(and my heart)',
     smile: 'you make me\nsmile a lot',
@@ -392,7 +398,7 @@ CONFIG.goals.slice(0, 3).forEach(text => {
 CONFIG.cats.forEach(([src, wish], i) => {
   const b = document.createElement('button'); b.className = 'cat';
   const img = new Image(); img.alt = 'cat ' + (i + 1);
-  img.onerror = () => { img.onerror = null; img.src = CONFIG.stickers[i]; };
+  img.onerror = () => { img.onerror = null; img.src = CONFIG.stickers[[1, 4, 0, 3][i]]; };
   img.src = src;
   b.append(img, 'open');
   b.onclick = () => { sfx.meow(); $('#modalImg').src = img.src; $('#modalText').textContent = wish; $('#modal').classList.remove('hidden'); };
@@ -404,7 +410,7 @@ $('#popBtn').onclick = () => {
   startAudio(); $('#popBtn').classList.add('hidden'); $('#introFor').classList.add('hidden');
   $('#s-intro .sticker').classList.add('hidden');
   $('#boomTitle').classList.remove('hidden');
-  show(); setTimeout(() => go(received ? 'wish' : 'form'), 3200);
+  show(); setTimeout(() => go('wish'), 3200);
 };
 $('#burstBtn').onclick = show;
 $$('.next').forEach(b => b.onclick = () => go(b.dataset.to));
@@ -418,45 +424,41 @@ const sticker = (i, cls) => {
   img.onerror = () => img.remove(); img.src = CONFIG.stickers[i];
   return img;
 };
-function frame(src, caption, emptyText, cls, gif) {
+// A frame shows a photo if there is one. Otherwise a sticker fills it edge to edge.
+function frame(src, caption, fallback, cls) {
   const f = el('figure', 'snap ' + cls), box = el('div', 'pic'), img = new Image();
   img.alt = caption;
-  const empty = () => box.replaceChildren(el('span', '', emptyText));
-  if (src) { img.onerror = empty; img.src = src; box.append(img); } else empty();
+  const useSticker = () => { img.onerror = null; box.classList.add('art'); img.src = CONFIG.stickers[fallback]; };
+  if (src) { img.onerror = useSticker; img.src = src; } else useSticker();
+  box.append(img);
   f.append(el('i', 'tape'), box, el('figcaption', '', caption));
-  if (gif) f.append(gif);
   return f;
 }
-function renderCollage(shots = [], received = false) {
+function renderCollage(shots = []) {
   const t = CONFIG.collage;
   const note = (text, cls, gif) => { const n = el('div', 'memo ' + cls, text); if (gif) n.append(gif); return n; };
-  // the person receiving never sees an empty photo frame
-  const mine = (i, caption, cls, gif) => shots[i] || !received ? frame(shots[i], caption, 'your photo', cls, gif) : sticker(i ? 7 : 6, 'solo');
+  const row = (...items) => { const r = el('div', 'row2'); r.append(...items); return r; };
 
   const list = el('div', 'memo list');
   list.append(el('p', '', t.listTitle));
-  const ul = el('ul'); t.list.forEach(x => ul.append(el('li', '', x))); list.append(ul, sticker(4, 'br'));
+  const ul = el('ul'); t.list.forEach(x => ul.append(el('li', '', x))); list.append(ul);
 
-  const left = el('div', 'col'), right = el('div', 'col');
-  left.append(
-    note(t.hug, 'sage', sticker(9, 'tr')),
-    frame(CONFIG.flowers[0], t.flower1, 'your flowers', 'l'),
-    list,
-    note(t.smile, 'pink', sticker(1, 'br')),
-    frame(CONFIG.flowers[1], t.flower2, 'your flowers', 'r', sticker(0, 'br'))
+  $('#collage').replaceChildren(
+    row(frame(shots[0], t.photo1, 8, 'l big'), frame(CONFIG.flowers[0], t.flower1, 6, 'r small')),
+    row(note(t.hug, 'sage'), note(t.hoodie, 'butter', sticker(3, 'tr'))),
+    row(frame(CONFIG.flowers[1], t.flower2, 7, 'l small'), frame(shots[1], t.photo2, 5, 'r big')),
+    row(list, frame(CONFIG.cats[0][0], t.cat, 1, 'r')),
+    row(frame(CONFIG.cats[1][0], t.cat2, 4, 'l'), note(t.smile, 'pink', sticker(2, 'br')))
   );
-  right.append(
-    mine(0, t.photo1, 'r', sticker(6, 'br')),
-    note(t.hoodie, 'butter'),
-    mine(1, t.photo2, 'l', sticker(7, 'tr')),
-    frame(CONFIG.cats[0][0], t.cat, 'your cat photo', 'r', sticker(3, 'br')),
-    sticker(2, 'solo')
-  );
-  $('#collage').replaceChildren(left, right);
 }
 $('#collage').onclick = e => { if (e.target.closest('.snap,.memo,.gif')) sfx.chime(); };
 
 /* ---------- showing the wish (preview before paying, or received) ---------- */
+function showIntro() {
+  $('#popBtn').classList.remove('hidden'); $('#introFor').classList.remove('hidden');
+  $('#s-intro .sticker').classList.remove('hidden'); $('#boomTitle').classList.add('hidden');
+  go('intro');
+}
 let received = false;
 function openWish(d, isReceived) {
   received = isReceived;
@@ -465,9 +467,9 @@ function openWish(d, isReceived) {
   $('#noteText').textContent = d.message;
   $('#signature').textContent = `With love, ${d.from}`;
   $('#signature').classList.remove('hidden');
-  renderCollage(d.photos, received);
+  renderCollage(d.photos);
   $('#finishBtn').textContent = received ? 'Make your own' : 'Finish and send';
-  if (received) $('#introFor').textContent = `${d.to}, ${d.from} sent you something…`;
+  $('#introFor').textContent = received ? `${d.to}, ${d.from} sent you something…` : 'A little something, wrapped just for you.';
 }
 $('#finishBtn').onclick = () => {
   if (!received) return go('pay');
@@ -568,7 +570,7 @@ form.onsubmit = e => {
   const text = n => form.elements[n].value.trim();
   const next = { from: text('from'), to: text('to'), message: text('message'), photos: photos.map(p => p.data) };
   if (!next.from || !next.to || !next.message) return say('Please fill in both names and the message');
-  card = next; say(''); openWish(card, false); go('wish');
+  card = next; say(''); startAudio(); openWish(card, false); showIntro();
 };
 
 $('#payBtn').onclick = async () => {
@@ -581,12 +583,7 @@ $('#payBtn').onclick = async () => {
     say(amount ? `Preview: payment of ${rupees(amount)} was simulated` : '');
   } catch (err) { say(err.message); sfx.oops(); }
 };
-$('#seeBtn').onclick = () => {
-  openWish(card, true);
-  $('#popBtn').classList.remove('hidden'); $('#introFor').classList.remove('hidden');
-  $('#boomTitle').classList.add('hidden'); $('#s-intro .sticker').classList.remove('hidden');
-  go('intro');
-};
+$('#seeBtn').onclick = () => openWish(card, true) || showIntro();
 
 /* ---------- Happy New Year QR poster ---------- */
 async function done({ link, qr }) {
