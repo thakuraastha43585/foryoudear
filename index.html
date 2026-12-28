@@ -610,5 +610,267 @@ $('#copyBtn').onclick = async () => {
   catch { $('#link').select(); }
 };
 </script>
+  <!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your ticket to 2027</title>
+<meta property="og:title" content="Someone got you a ticket to 2027 🎟️">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14101f;--blue:#4b3bff;--pink:#ff6fb5;--lemon:#ffe552;--mint:#86f7bd;--lilac:#efe9ff;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:var(--lilac) linear-gradient(#4b3bff1c 1px,transparent 1px) 0 0/28px 28px;overflow-x:hidden;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#4b3bff1c 1px,transparent 1px) 0 0/28px 28px;z-index:-1}
+.hide{display:none!important}
+.wrap{max-width:520px;margin:auto;padding:28px 18px}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.02em}
+h1{font-size:clamp(46px,13vw,68px)}h2{font-size:38px;margin-bottom:18px;text-align:center}
+.hand{font:26px/1.3 'Gochi Hand',cursive}
+.box{background:var(--white);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);border-radius:18px;padding:18px}
+button{font:800 17px 'Bricolage Grotesque',sans-serif;color:var(--ink);background:var(--lemon);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:99px;padding:12px 24px;cursor:pointer;transition:.12s}
+button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+button:active{transform:translate(5px,5px);box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.full{width:100%;margin-top:18px}
+label{display:block;font-weight:800;margin:14px 0 5px}
+input,textarea{width:100%;font:inherit;padding:11px;border:3px solid var(--ink);border-radius:12px;background:var(--white)}
+.chips{display:flex;gap:8px}.chips button{flex:1;padding:8px;font-size:14px;background:var(--white)}.chips button.on{background:var(--mint)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pic{aspect-ratio:3/4;border:3px dashed var(--ink);border-radius:12px;display:grid;place-items:center;background:center/cover var(--lilac);cursor:pointer;margin:0;font-size:30px}
+.err{color:#c4004f;font-weight:800;margin-top:10px}
+.stk{font-style:normal;display:inline-block;font-size:46px;line-height:1;cursor:grab;touch-action:none;user-select:none;animation:wob 3s ease-in-out infinite;filter:drop-shadow(3px 3px 0 #14101f55)}
+.stk img{width:90px;pointer-events:none}
+.abs{position:absolute;z-index:4}
+@keyframes wob{50%{rotate:12deg;scale:1.1}}
+.tapes{background:var(--blue);color:var(--white);border-block:3px solid var(--ink);overflow:hidden;white-space:nowrap;font-weight:800;font-size:20px;padding:8px 0;rotate:-2deg;margin:26px -20px}
+.tapes span{display:inline-block;animation:run 14s linear infinite}
+.tapes.alt{background:var(--pink);color:var(--ink);rotate:2deg}.alt span{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+#gate,#count{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;position:relative}
+.ticket{width:min(100%,370px);animation:drop .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes drop{from{translate:0 -100vh;rotate:-25deg}}
+.top{background:var(--pink);border-radius:18px 18px 0 0;border-bottom:3px dashed var(--ink)}
+.stub{background:var(--lemon);border-radius:0 0 18px 18px;border-top:0;transition:.8s cubic-bezier(.5,-.4,.8,.6)}
+.torn .stub{translate:60px 80vh;rotate:38deg}
+#num{font-size:min(60vw,300px);font-weight:800;line-height:1;-webkit-text-stroke:5px var(--ink);color:var(--white);text-shadow:12px 12px 0 var(--ink)}
+.slam{animation:slam .7s both}
+@keyframes slam{from{scale:3;opacity:0;rotate:-15deg}60%{scale:.9;opacity:1}}
+section{position:relative;margin:30px 0 110px}
+#nav{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:10}
+#pno{background:var(--white);border:3px solid var(--ink);border-radius:99px;padding:5px 12px}
+.rv.in{animation:flipin .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes flipin{from{opacity:0;translate:70px 0;rotate:5deg}}
+.board{columns:2;column-gap:16px}
+.board>*{break-inside:avoid;margin-bottom:18px;transition:.25s}.board>*:hover{rotate:-3deg;scale:1.04}
+.pol{padding:8px 8px 4px;border-radius:6px;text-align:center;position:relative}
+.pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:2px solid var(--ink)}
+.pol:before{content:"";position:absolute;top:-12px;left:30%;width:40%;height:22px;background:#86f7bdcc;border:2px solid var(--ink);rotate:-4deg}
+.note{text-align:center}
+#letter{min-height:220px;white-space:pre-wrap;background:repeating-linear-gradient(var(--white) 0 33px,#4b3bff33 33px 35px);line-height:35px;padding-top:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flip{perspective:700px;aspect-ratio:1;cursor:pointer;border:0;background:none;box-shadow:none;padding:0;border-radius:18px}
+.flip:hover,.flip:active{box-shadow:none;transform:none}
+.flip div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:.6s}
+.flip.on div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:10px}
+.flip span+span{transform:rotateY(180deg);background:var(--mint);font:22px/1.2 'Gochi Hand',cursive}
+.machine{text-align:center;background:var(--blue);color:var(--white)}
+#fortune{background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:14px;margin:14px 0;min-height:66px}
+.shake{animation:shake .5s 2}@keyframes shake{25%{rotate:-4deg}75%{rotate:4deg}}
+#seal{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--pink) var(--p,0%),var(--white) 0);touch-action:none;user-select:none;-webkit-user-select:none}
+#stamp{font-size:34px;font-weight:800;border:6px double var(--blue);color:var(--blue);display:inline-block;padding:8px 18px;rotate:-9deg;margin-top:20px}
+.fx{position:fixed;pointer-events:none;z-index:30;font-size:22px}
+#modal{position:fixed;inset:0;background:#14101fcc;z-index:20;display:grid;place-items:center;padding:18px;overflow:auto}
+#modal .box{width:min(100%,400px);text-align:center;animation:slam .5s both}
+#qr{display:grid;place-items:center;margin:12px 0}
+#mus{position:fixed;right:12px;top:12px;z-index:15;padding:8px 13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.receipt .line{display:flex;flex-direction:column;border-bottom:3px dashed var(--ink);padding:12px 0}.receipt b{font-size:24px;line-height:1.15}.receipt p{text-align:center;margin-top:12px}
+.coupon{display:block;width:100%;margin-bottom:16px;border-radius:12px;border-style:dashed;padding:20px}.coupon.used{background:var(--mint)}
+.flip span+span{font-size:19px}
+.stk.big{display:block;width:min(62vw,230px);margin:0 auto 22px;border:3px solid var(--ink);border-radius:18px;background:var(--white);padding:7px;box-shadow:7px 7px 0 var(--ink);filter:none;touch-action:auto;cursor:default;rotate:-3deg;animation:sway 3.5s ease-in-out infinite}
+.stk.big img{display:block;width:100%;border-radius:11px}
+@keyframes sway{50%{rotate:3deg;translate:0 -8px}}
+#gate .stk img{width:120px;border:3px solid var(--ink);border-radius:14px}
+</style></head><body>
+
+<button id="mus" aria-label="Music on or off">🎵</button>
+
+<main id="form" class="wrap hide">
+ <h1>Send them a ticket to 2027</h1>
+ <p class="hand">3 photos + 1 letter = a very happy human <span class="stk" data-a="party"></span></p>
+ <div class="tapes"><span></span></div>
+ <div class="box">
+  <label for="sender">Your name</label><input id="sender" maxlength="30">
+  <label for="receiver">Their name</label><input id="receiver" maxlength="30">
+  <label>They are my</label><div class="chips" id="chips"><button class="on">Bestie</button><button>Love</button><button>Family</button></div>
+  <label>Three photos</label><div class="pics" id="pics"></div>
+  <label for="message">Your letter</label><textarea id="message" rows="5" maxlength="700"></textarea>
+  <p class="err" id="err" role="alert"></p>
+  <button class="full" id="preview">Preview the surprise</button>
+ </div>
+</main>
+
+<main id="gate" class="hide">
+ <div class="ticket" id="ticket">
+  <div class="box top"><span class="stk" data-a="plane"></span><h1>2027</h1><p class="hand">one seat, reserved for <b id="gname"></b></p></div>
+  <div class="box stub"><button id="tear">Tear to board ✂️</button></div>
+ </div>
+</main>
+
+<main id="count" class="hide"><div id="num"></div></main>
+
+<main id="story" class="hide">
+ <div class="wrap">
+  <section style="text-align:center;margin-top:30px"><span class="stk big" data-a="hello"></span><h1><span id="hname"></span>,<br>you made it through 2026.</h1><p class="hand">All of it. The good days, the weird ones, the ones you never talked about. Before 2027 starts, somebody wants you to know it was noticed.</p><div class="tapes"><span></span></div></section>
+  <section class="rv"><h2>2026, wrapped</h2><span class="stk big" data-a="wrapped"></span><div class="box receipt" id="wrapped"></div></section>
+  <section class="rv"><h2>Proof we had fun</h2><div class="board" id="board"></div></section>
+  <section class="rv"><h2>The part I mean</h2><span class="stk big" data-a="letter"></span><div class="box hand" id="letter"></div><div class="tapes alt"><span></span></div></section>
+  <section class="rv"><h2>Open when…</h2><span class="stk big" data-a="open"></span><div class="cards" id="cards"></div></section>
+  <section class="rv"><h2>Your 2027 coupons</h2><span class="stk big" data-a="coupon"></span><p class="hand" style="text-align:center">no expiry, no excuses. tap one to claim it.</p><div id="coupons"></div></section>
+  <section class="rv" style="text-align:center"><h2>One last thing</h2><span class="stk big" data-a="seal"></span><p class="box hand" style="margin-bottom:22px">In 2027 we reply (eventually), we show up when it matters, and we don’t let a silly fight win.</p><button id="seal">Hold to<br>seal it 🤙</button><div id="done" class="hide"><div id="stamp">DEAL. NO TAKEBACKS.</div><p class="hand">love, <span id="from"></span></p><p class="hand" id="clock"></p></div><p style="margin-top:28px"><button id="again">Watch again</button> <button id="gen" class="maker">Generate link</button> <button id="edit" class="maker">Edit</button></p></section>
+ </div>
+ <nav id="nav"><button id="back">Back</button><b id="pno"></b><button id="next">Next</button></nav>
+</main>
+
+<div id="modal" class="hide" role="dialog" aria-modal="true"><div class="box">
+ <div id="sPay"><h2>Almost there</h2><input id="code" placeholder="Coupon code"><p class="err" id="msg"></p><button id="apply">Apply</button><button class="full" id="pay"></button></div>
+ <div id="sBusy"><span class="stk" data-a="clock"></span><p>Packing your surprise. Keep this tab open.</p></div>
+ <div id="sFail"><p class="err" id="fail"></p><p>Your order is saved. You won’t be charged again.</p><p id="pid"></p><button class="full" id="retry">Retry</button></div>
+ <div id="sDone"><h2>It’s ready</h2><div id="qr"></div><input id="link" readonly><button class="full" id="copy">Copy link</button></div>
+ <button class="full" id="close">Close</button>
+</div></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* SWAP STICKERS HERE: replace an emoji with a file, e.g. star:"assets/star.gif" */
+const ART={party:"p4.jpeg",plane:"p5.jpeg",hello:"photo.jpeg",wrapped:"p1.jpeg",letter:"p2.jpeg",open:"p4.jpeg",coupon:"p6.jpeg",seal:"p3.jpeg",clock:"p5.jpeg"};
+const RZP="rzp_live_SmizRaPApu81ZS", URL_="https://sdllonxgnaxlyvtowfku.supabase.co", KEY="sb_publishable_s_RUX7mtid103lzBhqnypw_CFkOteMc";
+const PRICE=99, CODES={NEWYEAR:0,NEWYEAR1:1,CHEERS:59}, PEND="ny27_pending";
+const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
+const viewId=new URLSearchParams(location.search).get("id");
+const photos=["","",""]; let D, rel="Bestie", price=PRICE, order=null;
+const bgm=new Audio("song.mp3"); bgm.loop=true; let mute=false;
+const play=()=>{if(!mute)bgm.play().catch(()=>{})};
+$("mus").onclick=()=>{mute=!mute;mute?bgm.pause():play();$("mus").textContent=mute?"🔇":"🎵"};
+
+all(".stk").forEach(e=>{const v=ART[e.dataset.a];if(v.includes(".")){const i=new Image();i.src=v;i.alt="";e.append(i)}else e.textContent=v;
+ let x=0,y=0,sx,sy,on;
+ e.onpointerdown=v=>{on=1;sx=v.clientX-x;sy=v.clientY-y;e.setPointerCapture(v.pointerId)};
+ e.onpointermove=v=>{if(on){x=v.clientX-sx;y=v.clientY-sy;e.style.translate=`${x}px ${y}px`}};
+ e.onpointerup=e.onpointercancel=()=>on=0});
+all(".tapes span").forEach(s=>s.textContent="new year ✺ same favourite person ✺ 2027 ✺ ".repeat(8));
+
+function go(id){["form","gate","count","story"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+function boom(x,y,n=40){const s=["✨","🎉","💖","⭐","🎊"];for(let i=0;i<n;i++){const e=document.createElement("span");e.className="fx";e.textContent=s[i%5];e.style.cssText=`left:${x}px;top:${y}px`;document.body.append(e);
+ const a=Math.random()*6.3,r=80+Math.random()*220;
+ e.animate([{transform:"scale(.3)"},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(200deg)`,offset:.6},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+200}px)`,opacity:0}],{duration:1600,easing:"ease-out"}).onfinish=()=>e.remove()}}
+
+/* the story */
+const T={
+Bestie:{aw:[["Most used excuse","“5 min, on my way”"],["Top genre","unfiltered gossip"],["Award","emergency contact for drama"],["Replaceability","0%"]],
+ caps:["certified menace","my person","no context needed"],notes:["you hype me like it’s your job","nobody else gets the voice notes"],
+ open:["Call me. We’ll be sad with snacks.","I miss you too, idiot. Send a selfie.","Voice note me the whole story. All of it.","You’ve survived worse. I watched you do it."],
+ cp:["One 2 a.m. rant, no judging","One food treat, you pick","One “you were right”","One plan that actually happens"],
+ letter:"Okay, being serious for one minute.\n\nYou made 2026 so much easier to get through. You listened to the same story five times and still reacted. I don’t say it enough, but I’m really lucky you’re my person.\n\nIn 2027 I want you to get the things you act like you don’t care about."},
+Love:{aw:[["Most replayed","your laugh"],["Favourite place","next to you"],["Award","best notification of the year"],["Chances I’d swap you","0%"]],
+ caps:["my favourite view","us, being us","I’d relive this"],notes:["you’re my calm and my chaos","I still look for you in every room"],
+ open:["Come here. You don’t have to explain anything.","I’m probably missing you more. Call.","Close your eyes. Think of our next date.","I chose you all year. I’d do it again."],
+ cp:["One long hug, no timer","One date, fully planned by me","One argument you win","One lazy day, just us"],
+ letter:"I kept trying to write something clever, but the truth is simple.\n\n2026 had you in it, and that made it a good year. The big days were nice, but I keep thinking about the small ones, the calls that went too long and the nothing that somehow felt like everything.\n\nIn 2027 I want more of that, with you."},
+Family:{aw:[["Most asked question","“khana khaya?”"],["Top skill","worrying in advance"],["Award","home, in human form"],["Gratitude level","off the chart"]],
+ caps:["the original team","home","we should do this more"],notes:["you did more than you let on","home feels like home because of you"],
+ open:["You don’t have to be strong all the time.","I’m one call away. Actually call.","Rest. The worry can wait till morning.","Look at all you’ve carried. You’re doing well."],
+ cp:["One full day of my time","One meal I cook (or order)","One phone lesson, very patient","One “yes, I’ll come home”"],
+ letter:"I don’t say this out loud much, so I’m writing it.\n\nThank you for everything you did this year, including the things I didn’t notice at the time. So much of what feels normal to me is because of you.\n\nIn 2027 I hope you look after yourself the way you look after everyone else."}};
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls||"";if(text)e.textContent=text;return e}
+function render(d){
+ D=d;$("gname").textContent=$("hname").textContent=d.receiver;$("from").textContent=d.sender;
+ const t=T[d.rel]||T.Bestie, cols=["var(--lemon)","var(--pink)"];
+ $("board").replaceChildren();
+ d.photos.forEach((u,i)=>{const f=el("div","box pol"),m=new Image();m.src=u;m.alt=t.caps[i];f.append(m,el("p","hand",t.caps[i]));$("board").append(f);
+  if(i<2){const n=el("div","box note hand",t.notes[i]);n.style.background=cols[i];$("board").append(n)}});
+ $("wrapped").replaceChildren(...t.aw.map(([a,b])=>{const r=el("div","line");r.append(el("small","",a),el("b","",b));return r}),el("p","hand","total: one very good human 🧾"));
+ $("coupons").replaceChildren(...t.cp.map((c,i)=>{const b=el("button","coupon",c);b.onclick=()=>{b.classList.add("used");b.textContent="Claimed ✔ screenshot this";const r=b.getBoundingClientRect();boom(r.x+r.width/2,r.y,14);setTimeout(()=>b.textContent=c+" ✔",1800)};return b}));
+ $("cards").replaceChildren(...["🌧️","🫂","🌙","🔥"].map((s,i)=>{const b=el("button","flip"),w=el("div"),a=el("span","box"),z=el("span","box",t.open[i]);
+  a.append(el("i","stk",s),el("b","",["you’re sad","you miss me","you can’t sleep","you doubt yourself"][i]));w.append(a,z);b.append(w);b.onclick=()=>b.classList.toggle("on");return b}));
+ reset();
+}
+let typer,typed;
+function reset(){clearInterval(typer);typed=false;$("letter").textContent="";$("ticket").classList.remove("torn");$("done").classList.add("hide");$("seal").classList.remove("hide");$("seal").style.setProperty("--p","0%");all(".maker").forEach(b=>b.classList.toggle("hide",!!viewId))}
+const pages=all("#story section"); let cur=0;
+pages[0].classList.add("rv");
+function page(n,push=true){
+ cur=Math.max(0,Math.min(n,pages.length-1));
+ pages.forEach((x,i)=>{x.classList.toggle("hide",i!==cur);x.classList.toggle("in",i===cur)});
+ $("back").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<pages.length-1?"visible":"hidden";
+ $("pno").textContent=`${cur+1} / ${pages.length}`;
+ if(push)history.pushState({p:cur},"",location.search+"#"+(cur+1));
+ if(!typed&&pages[cur].contains($("letter"))){typed=true;const c=Array.from(D.message);let i=0;typer=setInterval(()=>{$("letter").textContent+=c[i++]||"";if(i>=c.length)clearInterval(typer)},40)}
+ scrollTo(0,0);
+}
+$("next").onclick=()=>page(cur+1);$("back").onclick=()=>page(cur-1);
+addEventListener("popstate",e=>{if(e.state&&D&&!$("story").classList.contains("hide"))page(e.state.p,false)});
+
+let busyCount=false;
+$("tear").onclick=()=>{if(busyCount)return;busyCount=true;play();$("ticket").classList.add("torn");
+ setTimeout(()=>{go("count");let n=3;const bg=["var(--pink)","var(--mint)","var(--lemon)"];
+  const step=()=>{if(!n){$("count").style.background="";busyCount=false;go("story");page(0);boom(innerWidth/2,innerHeight/3,60);return}
+   const e=$("num");e.textContent=n;e.classList.remove("slam");void e.offsetWidth;e.classList.add("slam");$("count").style.background=bg[--n];setTimeout(step,850)};step()},800)};
+$("again").onclick=()=>{reset();go("gate")};
+$("edit").onclick=()=>go("form");
+let hold,p=0;
+$("seal").onpointerdown=()=>{clearInterval(hold);hold=setInterval(()=>{p+=3;$("seal").style.setProperty("--p",p+"%");if(p>=100){stop();$("seal").classList.add("hide");$("done").classList.remove("hide");boom(innerWidth/2,innerHeight/2,80)}},30)};
+function stop(){clearInterval(hold);p=0;$("seal").style.setProperty("--p","0%")}
+$("seal").onpointerup=$("seal").onpointerleave=$("seal").onpointercancel=stop;
+$("seal").oncontextmenu=e=>e.preventDefault();
+setInterval(()=>{const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);$("clock").textContent=s>0?`${s/86400|0}d ${s/3600%24|0}h ${s/60%60|0}m ${s%60}s till midnight`:"2027 is here 🎆"},1000);
+
+/* form */
+all("#chips button").forEach(b=>b.onclick=()=>{const m=$("message");if(m.value===T[rel].letter)m.value=T[b.textContent].letter;rel=b.textContent;all("#chips button").forEach(x=>x.classList.toggle("on",x===b))});
+["📸","🤳","🫶"].forEach((em,i)=>{const l=el("label","pic",em),f=el("input","hide");f.type="file";f.accept="image/*";l.append(f);$("pics").append(l);
+ f.onchange=async()=>{if(!f.files[0])return;try{const m=new Image();m.src=URL.createObjectURL(f.files[0]);await m.decode();const k=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);photos[i]=c.toDataURL("image/jpeg",.78);l.style.backgroundImage=`url(${photos[i]})`;l.firstChild.textContent=""}catch(e){$("err").textContent="That photo couldn’t be read. Use a JPG or PNG."}}});
+$("message").value=T.Bestie.letter;
+$("preview").onclick=()=>{const [sender,receiver,message]=["sender","receiver","message"].map(i=>$(i).value.trim());
+ const bad=!sender||!receiver||!message?"Add both names and a letter.":photos.includes("")?"Add all 3 photos.":"";$("err").textContent=bad;if(bad)return;
+ order=null;render({sender,receiver,message,rel,photos:[...photos]});go("gate")};
+
+/* pay + save */
+const state=s=>["sPay","sBusy","sFail","sDone"].forEach(x=>$(x).classList.toggle("hide",x!==s));
+const label=()=>$("pay").textContent=price?`Pay ₹${price} and get link`:"Get link for free";
+const open=s=>{$("modal").classList.remove("hide");state(s)};
+$("gen").onclick=()=>{label();open(order?(order.done?"sDone":"sFail"):"sPay")};
+$("close").onclick=()=>{if($("sBusy").classList.contains("hide"))$("modal").classList.add("hide")};
+$("apply").onclick=()=>{const c=$("code").value.trim().toUpperCase(),ok=Object.hasOwn(CODES,c);price=ok?CODES[c]:PRICE;$("msg").textContent=ok?"Code applied":"That code isn’t valid.";label()};
+const start=payId=>{order={id:crypto.randomUUID(),payId,data:D};save()};
+$("pay").onclick=()=>{if(!price)return start("FREE");
+ if(!window.Razorpay)return $("msg").textContent="Payment didn’t load. Check your internet and reload.";
+ const r=new Razorpay({key:RZP,amount:price*100,currency:"INR",name:"Ticket to 2027",description:"For "+D.receiver,theme:{color:"#4b3bff"},handler:x=>start(x.razorpay_payment_id)});
+ r.on("payment.failed",()=>$("msg").textContent="Payment failed. Try again.");r.open()};
+async function post(path,type,body){const r=await fetch(URL_+path,{method:"POST",headers:{apikey:KEY,"Content-Type":type,Prefer:"return=minimal"},body});
+ if(!r.ok&&r.status!==409){const t=await r.text();if(!/Duplicate|already exists/i.test(t))throw new Error(`Saving failed (${r.status}).`)}}
+async function save(){
+ open("sBusy");try{localStorage.setItem(PEND,JSON.stringify(order))}catch(e){}
+ try{const d=order.data,urls=[];
+  for(let i=0;i<3;i++){const path=`photos/photos/ny-${order.id}/${i}.jpg`;
+   await post("/storage/v1/object/"+path,"image/jpeg",await (await fetch(d.photos[i])).blob());urls.push(`${URL_}/storage/v1/object/public/${path}`)}
+  await post("/rest/v1/newyear","application/json",JSON.stringify({id:order.id,sender:d.sender,receiver:d.receiver,rel:d.rel,message:d.message,photos:urls,payment_id:order.payId}));
+  order.done=true;try{localStorage.removeItem(PEND)}catch(e){}
+  const link=`${location.origin}${location.pathname}?id=${order.id}`;$("link").value=link;$("qr").innerHTML="";
+  if(window.QRCode)new QRCode($("qr"),{text:link,width:200,height:200});state("sDone");boom(innerWidth/2,innerHeight/3)
+ }catch(e){$("fail").textContent=e.message;$("pid").textContent="Payment ID: "+order.payId;state("sFail")}}
+$("retry").onclick=save;
+$("copy").onclick=()=>navigator.clipboard.writeText($("link").value).then(()=>$("copy").textContent="Copied");
+
+/* boot */
+if(viewId){
+ fetch(URL_+"/rest/v1/rpc/get_newyear",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_id:viewId})})
+ .then(r=>r.json()).then(r=>{render(r[0]);go("gate")})
+ .catch(()=>document.body.innerHTML='<h2 style="padding:40px">This ticket didn’t load. Check your internet and reload.</h2>');
+}else{
+ go("form");
+ try{const o=JSON.parse(localStorage.getItem(PEND));if(o){order=o;render(o.data);go("story");page(pages.length-1);$("gen").click()}}catch(e){}
+}
+</script></body></html>
 </body>
 </html>
